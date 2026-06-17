@@ -1,0 +1,55 @@
+# negocio.perguntas — Restaurante / Delivery (alto volume de dúvidas + pedidos).
+# Regras do formato: blocos separados por linha em branco; '#' é comentário.
+#   [campo] = texto livre · [menu] = escolha por número.
+#   Chaves: placeholder, tipo, valida, dica, opcional, default, titulo, texto, opcao, outro.
+#   placeholder = NOME usado como {{NOME}} no business-context.template.md.
+#   NÃO use o caractere '|' dentro do texto das opções (o parser usa | para separar rótulo do texto).
+
+[campo]
+placeholder = NOME_NEGOCIO
+valida = valida_nao_vazio
+texto = Qual o nome do seu restaurante?
+
+[campo]
+placeholder = O_QUE_VENDE
+valida = valida_nao_vazio
+texto = Em uma ou duas frases: o que você vende? (ex.: "pizzas artesanais, esfihas e bebidas, com entrega no bairro")
+
+[campo]
+placeholder = CLIENTE_IDEAL
+valida = valida_nao_vazio
+texto = Quem é seu cliente ideal? (ex.: "famílias do bairro que pedem no fim de semana", "pessoal do escritório no almoço")
+
+[campo]
+placeholder = FAIXA_PRECO
+opcional = sim
+default = (consulte o cardápio)
+texto = Faixa de preço dos pratos/combos? (ex.: "marmitas de R$ 22 a R$ 35, combo família R$ 89") — Enter pula
+
+[campo]
+placeholder = INSTAGRAM_HANDLE
+tipo = instagram
+texto = Qual o @ do Instagram do restaurante? (ex.: @meurestaurante)
+
+[menu]
+placeholder = TOM_DE_VOZ_DESCRICAO
+titulo = Como você gosta de falar com o cliente?
+texto = Escolha (1 a N):
+opcao = Animado e saboroso | Fale de forma animada e saborosa: descreva os pratos dando água na boca, com energia e empolgação que dá vontade de pedir.
+opcao = Próximo e simpático | Fale de forma próxima e simpática: como o dono do restaurante do bairro que conhece o cliente pelo nome, acolhedor e caloroso.
+opcao = Profissional e direto | Fale de forma profissional e direta: objetivo e prestativo, respondendo rápido o que a pessoa precisa para pedir.
+outro = sim
+
+[campo]
+placeholder = RESTRICOES
+opcional = sim
+default = Nunca confirmar pedido ou pagamento sozinho; sempre encaminhar pro canal oficial de pedidos.
+texto = Tem algo que o agente NUNCA deve fazer ou prometer? (ex.: "nunca prometer entrega em 30 min") — Enter pula
+
+[menu]
+placeholder = REGRA_PRECO
+titulo = Quando alguém pergunta preço ou quer pedir, o que o agente deve fazer?
+texto = Escolha (1 a N):
+opcao = Informar o preço do cardápio e chamar pro pedido | Pode informar o preço do item do cardápio (dentro da faixa abaixo) e em seguida chamar a pessoa para fazer o pedido no canal oficial (WhatsApp, iFood ou cardápio digital).
+opcao = Só chamar pro canal de pedido | Não passe valores no comentário; encaminhe a pessoa direto para o canal oficial de pedidos (WhatsApp, iFood ou cardápio digital) para ver preço e fechar.
+opcao = Avisar você antes | Não informe preço nem encaminhe pedido sozinho: avise o dono no Telegram e aguarde antes de responder.
